@@ -52,3 +52,10 @@ contains nested data. The alternative — cloning arbitrary objects — would
 require guessing constructors and would silently break identity guarantees that
 callers often rely on. If you need to limit a `Map`, convert it to a plain object
 first.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
